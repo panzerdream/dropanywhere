@@ -1,0 +1,65 @@
+#!/bin/bash
+
+echo "=== DropAnywhere 拖拽和关闭功能修复测试 ==="
+echo ""
+
+echo "1. 检查编译状态..."
+if [ -f "DropAnywhere" ]; then
+    echo "✓ 可执行文件已存在"
+    ls -lh DropAnywhere
+else
+    echo "✗ 可执行文件不存在，正在编译..."
+    swiftc AppDelegate.swift DragSessionManager.swift DropAnywhereApp.swift ShakeDetector.swift ShelfWindow.swift -o DropAnywhere -framework AppKit -framework SwiftUI
+fi
+
+echo ""
+echo "2. 修复内容验证："
+echo ""
+echo "   a) 窗口关闭机制修复："
+echo "      - 添加了 .closable 样式掩码"
+echo "      - 关闭按钮使用原生回调方式"
+echo "      - 支持 ESC 键关闭"
+echo ""
+echo "   b) 拖拽文件时窗口跟随问题修复："
+echo "      - 设置 isMovableByWindowBackground = false"
+echo "      - 简化了拖拽实现，避免复杂逻辑"
+echo "      - 添加了 contentShape 确保拖拽区域正确"
+echo ""
+echo "3. 测试步骤："
+echo ""
+echo "   1. 启动应用："
+echo "      ./DropAnywhere"
+echo ""
+echo "   2. 测试拖拽文件入悬浮窗："
+echo "      - 从 Finder 拖拽一个文件"
+echo "      - 在拖拽过程中快速左右摇晃鼠标"
+echo "      - 悬浮窗应出现在鼠标位置"
+echo "      - 将文件拖入悬浮窗，文件应被接收"
+echo ""
+echo "   3. 测试拖拽文件出悬浮窗（关键测试）："
+echo "      - 从悬浮窗的文件项开始拖拽"
+echo "      - 拖拽到 Finder 窗口或桌面"
+echo "      - 观察：窗口不应跟随移动"
+echo "      - 文件应能被成功拖出并放置"
+echo ""
+echo "   4. 测试窗口关闭："
+echo "      - 点击右上角 X 按钮关闭窗口"
+echo "      - 或按 ESC 键关闭窗口"
+echo "      - 窗口应完全关闭"
+echo ""
+echo "   5. 测试重新唤出："
+echo "      - 再次拖拽文件并摇晃鼠标"
+echo "      - 悬浮窗应重新出现"
+echo ""
+echo "4. 预期结果："
+echo "   - 拖拽文件时窗口保持静止，不跟随移动"
+echo "   - 文件可以正常拖入和拖出悬浮窗"
+echo "   - 窗口可以正常关闭和重新打开"
+echo ""
+echo "5. 运行应用进行测试..."
+echo "注意：应用将在后台运行"
+echo "按 Ctrl+C 停止测试"
+echo ""
+
+# 运行应用
+./DropAnywhere
